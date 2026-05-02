@@ -1,0 +1,92 @@
+{
+  "tools": [
+    {
+      "name": "weather.query",
+      "description": "Query weather by city or current location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City or location name"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date, such as today or tomorrow"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "device.control",
+      "description": "Control a smart home or hardware device.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "turn_on",
+              "turn_off",
+              "set_mode",
+              "query_status"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_name",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "server.status",
+      "description": "Read local server or Docker status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "include_logs": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      }
+    },
+    {
+      "name": "creator.generate_storyboard",
+      "description": "Generate storyboard and prompt workflow for AI video creation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lyrics": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          },
+          "duration_limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lyrics",
+          "style"
+        ]
+      }
+    }
+  ]
+}

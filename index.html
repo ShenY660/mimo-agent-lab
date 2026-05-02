@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiMo Agent Lab｜AI Agent × Smart Hardware</title>
+  <meta name="description" content="MiMo Agent Lab is a creator portfolio and technical demo for Xiaomi MiMo Orbit application: AI Agent, smart hardware, MCP tools, voice interaction and creative workflow." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark"></span>
+      <span>MiMo Agent Lab</span>
+    </a>
+    <nav>
+      <a href="#problem">痛点</a>
+      <a href="#system">架构</a>
+      <a href="#demo">演示</a>
+      <a href="#plan">计划</a>
+      <a href="#evidence">证明</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Xiaomi MiMo Orbit Creator Application Project</p>
+        <h1>AI Agent × 智能硬件 × 中文创作工作流</h1>
+        <p class="lead">
+          一个面向真实使用场景的 MiMo API 申请项目：将中文大模型能力接入智能硬件语音交互、
+          MCP 工具调用、代码生成调试、设计创作与文档生产流程，验证 MiMo 在高频中文任务中的综合能力。
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#demo">查看交互演示</a>
+          <a class="btn" href="./docs/application-answer.md">申请文案</a>
+          <a class="btn ghost" href="https://github.com/" target="_blank" rel="noreferrer">GitHub 仓库</a>
+        </div>
+        <div class="metrics">
+          <div><strong>4</strong><span>核心模块</span></div>
+          <div><strong>12+</strong><span>Agent 场景</span></div>
+          <div><strong>30 days</strong><span>Token 测试周期</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="window">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <pre><code id="typing">$ mimo-agent-lab boot
+status: planning real-world evaluation
+model: Xiaomi MiMo API
+modules:
+  - voice_agent
+  - smart_hardware
+  - mcp_tools
+  - creator_workflow
+next: connect API key and run task tests</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Problem Definition</p>
+        <h2>项目要解决的核心痛点</h2>
+        <p>
+          申请不是简单“体验模型”，而是围绕真实任务链路设计：硬件接入难、工具调用分散、创作流程长、
+          中文 Agent 需要稳定理解复杂口语指令。
+        </p>
+      </div>
+
+      <div class="grid three">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>智能硬件开发链路复杂</h3>
+          <p>ESP32、服务器、语音服务、设备控制、天气定位、日志排查分散在不同工具中，普通创作者独立完成成本高。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>中文 Agent 需要真实场景验证</h3>
+          <p>不是问答即可完成，真实任务需要意图识别、任务拆解、调用工具、读取结果、校验并输出可执行建议。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>创作者工作流消耗高</h3>
+          <p>AI 音乐 MV、公益海报、论文、实验报告、代码调试都需要反复迭代，适合进行持续 Token 评估。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="system" class="section split">
+      <div>
+        <p class="eyebrow">System Architecture</p>
+        <h2>系统架构</h2>
+        <p class="muted">
+          MiMo 作为中文推理与规划核心，连接硬件端、工具端、开发端和创作端。系统重点验证“从自然语言到可执行动作”的完整流程。
+        </p>
+        <ul class="check-list">
+          <li>语音输入：来自 Xiaozhi / ESP32 / Web Demo 的自然语言请求</li>
+          <li>Agent 理解：MiMo 负责意图识别、任务分解、回复组织</li>
+          <li>工具调用：通过 MCP 或本地 API 访问天气、设备、服务器状态</li>
+          <li>执行反馈：将工具返回结果转化为适合用户理解的中文输出</li>
+          <li>内容生产：辅助生成代码、提示词、分镜、说明文档与报告</li>
+        </ul>
+      </div>
+      <div class="diagram-card">
+        <img src="./assets/architecture.svg" alt="MiMo Agent Lab architecture diagram" />
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Interactive Demo</p>
+        <h2>Agent 场景模拟演示</h2>
+        <p>
+          这里是静态网页模拟，不调用真实 API。上传 GitHub 后可作为“在线演示地址”，后续可以接入真实 MiMo API。
+        </p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-tabs" role="tablist">
+          <button class="tab active" data-case="hardware">智能硬件</button>
+          <button class="tab" data-case="debug">开发调试</button>
+          <button class="tab" data-case="creative">创作工作流</button>
+          <button class="tab" data-case="mcp">MCP 工具</button>
+        </div>
+
+        <div class="demo-body">
+          <div>
+            <label for="userInput">用户输入</label>
+            <textarea id="userInput"></textarea>
+            <button id="runDemo" class="btn primary full">模拟 Agent 推理</button>
+          </div>
+          <div>
+            <label>Agent 执行流程</label>
+            <div id="agentLog" class="log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Token Plan</p>
+        <h2>MiMo API 使用计划</h2>
+        <p>Token 将用于连续开发和评测，而不是一次性聊天体验。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="step">
+          <span>Week 1</span>
+          <h3>API 接入与基础测试</h3>
+          <p>完成 Key 配置、Python 最小调用、中文问答、长文本结构化、代码生成基础测试。</p>
+        </div>
+        <div class="step">
+          <span>Week 2</span>
+          <h3>Agent 与 MCP 工具调用</h3>
+          <p>设计工具 Schema，验证天气、设备、服务器状态、文件摘要等工具调用流程。</p>
+        </div>
+        <div class="step">
+          <span>Week 3</span>
+          <h3>智能硬件语音交互</h3>
+          <p>将测试结果迁移到 Xiaozhi / ESP32 原型，验证语音输入、任务规划和结果播报链路。</p>
+        </div>
+        <div class="step">
+          <span>Week 4</span>
+          <h3>公开案例与总结</h3>
+          <p>整理 Demo 视频、技术文档、提示词模板和 MiMo 使用体验，形成公开作品集。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Evidence</p>
+        <h2>申请证明材料建议</h2>
+        <p>上传申请时，建议搭配真实截图。下面是你需要准备的材料清单。</p>
+      </div>
+
+      <div class="grid three evidence-grid">
+        <div class="proof">GitHub Pages 在线演示链接</div>
+        <div class="proof">GitHub 仓库链接</div>
+        <div class="proof">VS Code / 项目代码截图</div>
+        <div class="proof">Docker / 服务器运行截图</div>
+        <div class="proof">Xiaozhi / ESP32 工程截图</div>
+        <div class="proof">AI 创作作品或文档截图</div>
+      </div>
+    </section>
+
+    <section class="section final-card">
+      <p class="eyebrow">Application Summary</p>
+      <h2>申请表核心摘要</h2>
+      <p>
+        我正在构建一个面向 AI Agent、智能硬件和中文创作工作流的综合项目，计划将 Xiaomi MiMo API
+        用于中文语音理解、多轮任务规划、MCP 工具调用、ESP32 / Xiaozhi 智能硬件交互、代码生成调试和内容生产。
+        项目会通过 GitHub Pages、技术文档和演示视频持续输出可验证成果。
+      </p>
+      <button id="copySummary" class="btn primary">复制摘要</button>
+      <small id="copyHint"></small>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>MiMo Agent Lab</strong>
+      <p>请在 README 和页面底部补充你的真实姓名、邮箱、GitHub 用户名、项目截图和 Demo 链接。</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
